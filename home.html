@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Hero - Enhanced</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .gradient-border {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #667eea);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .glass-card {
+            background: transparent;
+            backdrop-filter: none;
+            border: none;
+        }
+
+        .glow-on-hover:hover {
+            box-shadow: none;
+        }
+
+        .typing-cursor {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+
+        .social-glow:hover {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .download-glow:hover {
+            box-shadow: 0 5px 30px rgba(102, 126, 234, 0.6);
+            transform: translateY(-2px) scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    
+    <section class="w-full max-w-7xl">
+        
+        <div class="glass-card p-6 md:p-12 lg:p-16 rounded-3xl">
+            
+            <div class="max-w-7xl mx-auto md:flex items-center md:gap-12 lg:gap-16"> 
+                
+                <!-- Profile Image -->
+                <div class="md:w-5/12 flex justify-center mb-8 md:mb-0 fade-in stagger-1">
+                    <div class="relative">
+                        <div class="absolute inset-0 gradient-border rounded-full blur-xl opacity-60"></div>
+                        <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full p-2 gradient-border float-animation">
+                            <div class="w-full h-full rounded-full bg-white p-3">
+                                <div class="w-full h-full rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white text-6xl font-bold">
+                                    AM
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="md:w-7/12 text-left space-y-4">
+                    
+                    <p class="text-xl md:text-2xl lg:text-3xl font-semibold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent fade-in stagger-2">
+                        Hello, I'm
+                    </p>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight text-white fade-in stagger-3">
+                        Arcelie M.<br/>Madalmingan
+                    </h1>
+                    
+                    <h2 class="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold leading-tight min-h-[50px] fade-in stagger-4">
+                        And I'm a <span class="bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent" id="typing-text">Web Developer 💻</span><span class="typing-cursor text-purple-300">|</span>
+                    </h2>
+
+                    <p class="text-base md:text-lg lg:text-xl text-white leading-relaxed max-w-xl fade-in stagger-5">
+                        Creating beautiful, functional, and user-centered digital experiences. Passionate about turning ideas into reality through clean code and creative design.
+                    </p>
+                    
+                    <!-- Social Links -->
+                    <div class="flex gap-4 pt-2 fade-in stagger-6">
+                        <a href="https://github.com/Rc-Knowlegehub" target="_blank" aria-label="GitHub" 
+                           class="social-glow w-12 h-12 md:w-14 md:h-14 flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-full transition-all duration-300 shadow-lg">
+                            <i class="fab fa-github text-xl md:text-2xl"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/14NSEMjCTNY/" target="_blank" aria-label="Facebook" 
+                           class="social-glow w-12 h-12 md:w-14 md:h-14 flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-full transition-all duration-300 shadow-lg">
+                            <i class="fab fa-facebook text-xl md:text-2xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/bellietrace" target="_blank" aria-label="Instagram" 
+                           class="social-glow w-12 h-12 md:w-14 md:h-14 flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-full transition-all duration-300 shadow-lg">
+                            <i class="fab fa-instagram text-xl md:text-2xl"></i>
+                        </a>
+                        <a href="#" target="_blank" aria-label="LinkedIn" 
+                           class="social-glow w-12 h-12 md:w-14 md:h-14 flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-full transition-all duration-300 shadow-lg">
+                            <i class="fab fa-linkedin-in text-xl md:text-2xl"></i>
+                        </a>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="pt-3 fade-in stagger-6">
+                        <a href="your_cv_link.pdf" download class="download-glow inline-flex items-center justify-center px-8 py-3 md:px-10 md:py-4 text-base md:text-lg font-bold rounded-full shadow-xl text-white bg-gradient-to-r from-purple-600 to-pink-600 transition-all duration-300">
+                            <i class="fas fa-download mr-3"></i>
+                            <span>Download CV</span>
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        console.log('Script loaded');
+        
+        // Typing animation
+        const roles = ['Web Developer 💻', 'UI/UX Designer 🎨', 'Problem Solver 🚀', 'Creative Thinker 💡'];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const typingElement = document.getElementById('typing-text');
+            
+            if (!typingElement) {
+                console.log('Element not found, retrying...');
+                setTimeout(type, 100);
+                return;
+            }
+
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                charIndex--;
+                typingElement.textContent = currentRole.substring(0, charIndex);
+            } else {
+                charIndex++;
+                typingElement.textContent = currentRole.substring(0, charIndex);
+            }
+
+            let speed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 500;
+            }
+
+            setTimeout(type, speed);
+        }
+
+        // Start typing animation
+        setTimeout(type, 500);
+    </script>
+
+</body>
+</html>
